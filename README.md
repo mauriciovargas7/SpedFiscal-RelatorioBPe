@@ -1,26 +1,34 @@
-📊 Automação de Relatório BPe + Tratamento de Dados (RPA com Python)
+📊 RPA - Automação de Relatório BPe + Tratamento de Dados
 
-Este projeto realiza a automação completa da extração e tratamento de dados de relatórios BPe, integrando informações de diferentes fontes para geração de um arquivo final estruturado.
+⚠️ Observação: Este script foi desenvolvido para um projeto real, aplicado em ambiente corporativo, com o objetivo de automatizar processos operacionais relacionados à extração e tratamento de dados fiscais (BPe).
 
-🚀 Funcionalidades
+🚀 Sobre o projeto
 
-🔐 Login automatizado em sistema web utilizando Selenium
+Este projeto automatiza todo o fluxo de coleta, processamento e consolidação de dados a partir de um sistema web e arquivos fiscais, eliminando tarefas manuais repetitivas.
 
-📅 Filtro por período (data inicial e final definidos pelo usuário)
+A automação realiza desde o acesso ao sistema, download de relatórios, até o cruzamento e enriquecimento de dados, gerando um arquivo final pronto para análise.
+
+⚙️ Funcionalidades
+
+🔐 Login automatizado em sistema web (Selenium)
+
+📅 Filtro de dados por período definido pelo usuário
 
 📥 Download automático de relatório BPe (.xls)
 
-📂 Organização e renomeação do arquivo baixado
+📂 Monitoramento da pasta de Downloads
 
-📄 Leitura e processamento de arquivo SPED Fiscal (.txt)
+🔄 Renomeação e organização automática de arquivos
 
-🔗 Integração de dados entre fontes distintas (SPED + BPe)
+📄 Leitura de arquivo SPED Fiscal (.txt)
+
+🔗 Cruzamento de dados entre SPED e relatório BPe
 
 🧠 Tratamento e padronização de dados com Pandas
 
-🗺️ Mapeamento de códigos de localidades via Excel auxiliar
+🗺️ Mapeamento de localidades (origem/destino) via base auxiliar
 
-📤 Geração de relatório final consolidado em Excel
+📊 Geração de relatório final consolidado em Excel
 
 🛠️ Tecnologias utilizadas
 
@@ -34,42 +42,86 @@ OpenPyXL
 
 WebDriver Manager
 
-⚙️ Como funciona
+🔄 Fluxo da automação
+1. Usuário informa data inicial e final
+2. Script acessa o sistema web
+3. Realiza login automaticamente
+4. Navega até o módulo de relatórios
+5. Aplica filtros e gera relatório BPe
+6. Realiza download do arquivo
+7. Identifica e move o arquivo para o diretório do script
+8. Processa o arquivo SPED Fiscal (.txt)
+9. Realiza o merge entre os dados (SPED + BPe)
+10. Enriquece com códigos de localidades
+11. Gera o arquivo final consolidado (.xlsx)
 
-O usuário informa o intervalo de datas
+📁 Estrutura esperada
+📂 projeto/
+│
+├── script.py
+├── SpedFiscal.txt
+├── Localidades REGISTRO.xlsx
+└── (RelatorioBPe.xls será gerado automaticamente)
 
-O bot acessa o sistema web automaticamente
+▶️ Como executar
 
-Navega até o módulo de relatórios BPe
+Instale as dependências:
 
-Aplica os filtros e gera o relatório
+pip install selenium pandas openpyxl webdriver-manager
 
-Realiza o download automático do arquivo
 
-Processa os dados do SPED Fiscal
+Execute o script:
 
-Cruza as informações com o relatório BPe
+python script.py
 
-Enriquecimento dos dados com códigos de localidades
 
-Geração do arquivo final consolidado
+Informe o período no formato:
 
-📁 Arquivos necessários
+dd/mm/aaaa
 
-SpedFiscal.txt → Arquivo bruto do SPED
+📊 Saída
 
-Localidades REGISTRO.xlsx → Base de códigos de origem/destino
+O script gera automaticamente:
 
-Relatório BPe (baixado automaticamente pelo script)
+Nome_BPE FINAL.xlsx
 
-💡 Aplicação prática
 
-Este projeto foi desenvolvido para automatizar um processo que normalmente é manual, repetitivo e sujeito a erros, reduzindo significativamente o tempo de execução e aumentando a confiabilidade dos dados.
+Contendo:
 
-📈 Resultado
+Chave BPe
 
-⏱️ Redução drástica de tempo operacional
+Data da venda
 
-📊 Padronização e confiabilidade dos dados
+Origem e destino
 
-🔄 Processo totalmente automatizado (RPA)
+Nome das localidades
+
+Código de origem e destino
+
+💡 Aplicação real
+
+Este projeto foi desenvolvido para:
+
+Reduzir tempo operacional
+
+Evitar erros manuais
+
+Padronizar relatórios
+
+Automatizar processos repetitivos
+
+📈 Resultados
+
+⏱️ Processo que levava minutos/horas executado em poucos segundos
+
+🔄 Automação completa (end-to-end)
+
+📊 Dados consolidados prontos para análise
+
+⚠️ Observações
+
+O sistema web utilizado foi omitido por questões de segurança
+
+Credenciais devem ser configuradas diretamente no script
+
+Estrutura dos elementos (XPath) pode variar conforme o sistema
